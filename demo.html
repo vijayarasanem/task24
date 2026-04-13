@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>JS Events</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    /* Background */
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg,yellow , purple,lavender); /* solid dark navy */
+      color: #e2e8f0;
+    }
+
+    /* Main Container */
+    .container {
+      background: #3a7be3;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h3 {
+      margin-top: 15px;
+      margin-bottom: 10px;
+      color: white;
+      font-size: 18px;
+    }
+
+    /* Input */
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56,189,248,0.5);
+      transform: scale(1.03);
+    }
+
+    /* Buttons */
+    button {
+      padding: 10px 16px;
+      margin: 8px 5px 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: yellow; /* solid indigo */
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #4f46e5;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(99,102,241,0.5);
+    }
+
+    /* Paragraph output */
+    p {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #334155;
+      color: #f1f5f9;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    /* Glow effect when updated */
+    p:empty {
+      background: transparent;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h3>1. Input Value</h3>
+    <input type="text" id="myInput" placeholder="Type here..." oninput="showValue()">
+    <p id="liveOutput">Your text appears here...</p>
+
+    <h3>2. Button Click (onclick)</h3>
+    <button onclick="alert('Button clicked!')">Click Me</button>
+
+    <h3>3. addEventListener</h3>
+    <button id="myBtn">Fire Event</button>
+    <p id="logOutput"></p>
+  </div>
+
+  <script>
+    function showValue() {
+      document.getElementById("liveOutput").textContent =
+        document.getElementById("myInput").value;
+    }
+
+    document.getElementById("myBtn").addEventListener("click", function() {
+      document.getElementById("logOutput").textContent =
+        "Event listener fired at " + new Date().toLocaleTimeString();
+    });
+  </script>
+
+</body>
+</html>
